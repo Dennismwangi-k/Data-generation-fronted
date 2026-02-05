@@ -1,0 +1,24 @@
+<div class="card">
+  <h2>Data Generation</h2>
+  <div class="form-group">
+    <label>Number of Records:</label>
+    <input type="number" [(ngModel)]="recordCount" class="form-control" />
+  </div>
+  <button (click)="generate()" [disabled]="isLoading" class="btn-primary">
+    {{ isLoading ? "Generating..." : "Generate Excel" }}
+  </button>
+
+  <div
+    *ngIf="message"
+    class="alert"
+    [ngClass]="{
+      'alert-success': generatedFilePath,
+      'alert-error': !generatedFilePath,
+    }"
+  >
+    {{ message }}
+    <div *ngIf="generatedFilePath">
+      File saved at: <strong>{{ generatedFilePath }}</strong>
+    </div>
+  </div>
+</div>

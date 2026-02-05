@@ -1,0 +1,58 @@
+<div class="card" style="max-width: 1000px;">
+  <h2>Student Report</h2>
+  
+  <div class="filters">
+    <div class="form-group">
+      <label>Student ID:</label>
+      <input type="number" [(ngModel)]="searchId" class="form-control" placeholder="Search by ID" />
+    </div>
+    <div class="form-group">
+      <label>Class:</label>
+      <select [(ngModel)]="filterClass" class="form-control">
+        <option value="">All Classes</option>
+        <option *ngFor="let c of classes" [value]="c">{{ c }}</option>
+      </select>
+    </div>
+    <div class="form-group" style="align-self: flex-end;">
+      <button (click)="onFilter()" class="btn-primary">Filter</button>
+    </div>
+  </div>
+
+  <div class="exports">
+    <button (click)="export('excel')" class="btn-export">Export Excel</button>
+    <button (click)="export('csv')" class="btn-export">Export CSV</button>
+    <button (click)="export('pdf')" class="btn-export">Export PDF</button>
+  </div>
+
+  <table class="report-table">
+    <thead>
+      <tr>
+        <th>ID</th>
+        <th>First Name</th>
+        <th>Last Name</th>
+        <th>DOB</th>
+        <th>Class</th>
+        <th>Score</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr *ngFor="let s of students">
+        <td>{{ s.studentId }}</td>
+        <td>{{ s.firstName }}</td>
+        <td>{{ s.lastName }}</td>
+        <td>{{ s.dob }}</td>
+        <td>{{ s.studentClass }}</td>
+        <td>{{ s.score }}</td>
+      </tr>
+      <tr *ngIf="students.length === 0">
+        <td colspan="6" style="text-align: center;">No records found.</td>
+      </tr>
+    </tbody>
+  </table>
+
+  <div class="pagination">
+    <button (click)="onPageChange(page - 1)" [disabled]="page === 0" class="btn-page">Previous</button>
+    <span>Page {{ page + 1 }} of {{ totalPages || 1 }}</span>
+    <button (click)="onPageChange(page + 1)" [disabled]="page >= totalPages - 1" class="btn-page">Next</button>
+  </div>
+</div>

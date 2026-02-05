@@ -1,0 +1,15 @@
+<div class="card">
+  <h2>Data Processing (Excel to CSV)</h2>
+  <div class="form-group">
+    <label>Select Excel File:</label>
+    <input type="file" (change)="onFileSelected($event)" accept=".xlsx" class="form-control" />
+  </div>
+  <button (click)="process()" [disabled]="!selectedFile || isLoading" class="btn-primary">
+    {{ isLoading ? 'Processing...' : 'Process File' }}
+  </button>
+  
+  <div *ngIf="message" class="alert" [ngClass]="{'alert-success': processedFilePath, 'alert-error': !processedFilePath}">
+    {{ message }}
+    <div *ngIf="processedFilePath">CSV saved at: <strong>{{ processedFilePath }}</strong></div>
+  </div>
+</div>

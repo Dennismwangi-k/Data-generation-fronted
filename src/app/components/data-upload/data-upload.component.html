@@ -1,0 +1,15 @@
+<div class="card">
+  <h2>Data Upload (CSV to Database)</h2>
+  <div class="form-group">
+    <label>Select CSV File:</label>
+    <input type="file" (change)="onFileSelected($event)" accept=".csv" class="form-control" />
+  </div>
+  <button (click)="upload()" [disabled]="!selectedFile || isLoading" class="btn-primary">
+    {{ isLoading ? 'Uploading...' : 'Upload Data' }}
+  </button>
+  
+  <div *ngIf="message" class="alert" [ngClass]="{'alert-success': recordsSaved > 0, 'alert-error': recordsSaved === 0}">
+    {{ message }}
+    <div *ngIf="recordsSaved > 0">Records Saved: <strong>{{ recordsSaved }}</strong></div>
+  </div>
+</div>
